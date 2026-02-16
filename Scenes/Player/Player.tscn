@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://bdmbaatrcji0o"]
+
+[ext_resource type="Script" uid="uid://cqitceuccvekn" path="res://Scenes/Player/Scripts/player.gd" id="1_ft8w5"]
+[ext_resource type="Texture2D" uid="uid://b2p7uwm2gjnp0" path="res://Sprites/feoIdleCharacters.png" id="1_s0eop"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3qydi"]
+radius = 7.0
+height = 26.0
+
+[node name="Player" type="Node2D"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+script = ExtResource("1_ft8w5")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
+texture = ExtResource("1_s0eop")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+position = Vector2(0, 2)
+shape = SubResource("CapsuleShape2D_3qydi")

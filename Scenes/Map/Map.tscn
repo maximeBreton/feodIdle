@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://dsgwbnla1y7va"]
+
+[ext_resource type="PackedScene" uid="uid://bdmbaatrcji0o" path="res://Scenes/Player/Player.tscn" id="1_iio4a"]
+[ext_resource type="Script" uid="uid://b36cqonlb0sbr" path="res://Scenes/Map/Scripts/displaying_grid.gd" id="2_lcs11"]
+
+[sub_resource type="TileSet" id="TileSet_iio4a"]
+tile_size = Vector2i(32, 32)
+
+[node name="Map" type="Node2D"]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+tile_set = SubResource("TileSet_iio4a")
+
+[node name="Player" parent="." instance=ExtResource("1_iio4a")]
+position = Vector2(304, 174)
+
+[node name="DisplayingGrid" type="Node2D" parent="."]
+script = ExtResource("2_lcs11")
